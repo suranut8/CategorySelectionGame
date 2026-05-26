@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เกมแยกหมวดหมู่สิ่งของ อนุบาล 3</title>
+<style>
+:root{--red:#ef4444;--green:#22c55e;--blue:#3b82f6;--text:#1f2937;--muted:#64748b;--border:#e5e7eb}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--text);background:linear-gradient(180deg,#e0f2fe,#fdf2f8,#fef9c3);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:12px}.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.08);margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge{border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;background:#eef2ff;color:#334155;border:1px solid #dbeafe}
+h1{margin:0;font-size:clamp(28px,4vw,42px)} h2{margin:0;font-size:clamp(22px,3vw,30px)} p{margin:8px 0 0}
+button{border:none;border-radius:18px;padding:12px 16px;font-size:16px;font-weight:700;cursor:pointer}.btn-white{background:#fff;border:1px solid var(--border)}
+.btn-red{background:var(--red);color:#fff}.btn-green{background:var(--green);color:#fff}.btn-gray{background:#f1f5f9}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.cat{text-align:left;padding:18px;border-radius:24px;box-shadow:0 6px 16px rgba(0,0,0,.06);background:#fff}
+.cat .icon{font-size:46px}.cat .name{font-size:26px;font-weight:800;margin-top:8px}.cat .desc{font-size:15px;color:#475569;margin-top:6px}
+.communication{background:linear-gradient(135deg,#c7d2fe,#e0f2fe)}.toys{background:linear-gradient(135deg,#fbcfe8,#ffe4e6)}.household{background:linear-gradient(135deg,#bfdbfe,#cffafe)}
+.fruits{background:linear-gradient(135deg,#fde68a,#fed7aa)}.vegetables{background:linear-gradient(135deg,#bbf7d0,#d1fae5)}.vehicles{background:linear-gradient(135deg,#ddd6fe,#ede9fe)}
+.center{display:flex;justify-content:center;align-items:center}.big-start{padding:16px 34px;font-size:26px;border-radius:24px}
+.game-layout{display:grid;gap:14px;grid-template-columns:1.3fr .7fr}.item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.item{background:#fff;border:2px solid var(--border);border-radius:24px;padding:16px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.04)} .item.selected{border-color:#f87171;background:#fef2f2}
+.emoji{font-size:60px;line-height:1}.label{margin-top:10px;font-size:22px;font-weight:800}.scorebox{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.score{font-size:42px;font-weight:900}.stars{display:flex;gap:2px;font-size:22px}.question{font-size:22px;font-weight:800;background:#e0f2fe;border-radius:18px;padding:14px}
+.answer-buttons{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer-buttons button{height:84px;font-size:28px;border-radius:24px}
+.message{background:#fef9c3;border-radius:18px;padding:14px;font-size:20px;font-weight:700}.muted{color:var(--muted)}.result{text-align:center;padding:28px}.trophy{font-size:62px}.hidden{display:none!important}
+@media (max-width:900px){.game-layout{grid-template-columns:1fr}}
+@media (max-width:640px){.wrap{padding:10px}.card{padding:14px;border-radius:20px}.item-grid{grid-template-columns:1fr 1fr}.emoji{font-size:52px}.label{font-size:18px}.question{font-size:18px}.answer-buttons button{height:76px;font-size:24px}.score{font-size:36px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="card">
+<div class="row">
+<div>
+<div class="badges"><span class="badge">อนุบาล 3</span><span class="badge">เกมการจัดหมวดหมู่</span><span class="badge">เล่นผ่านมือถือหรือคอมได้</span></div>
+<h1>เกมแยกหมวดหมู่สิ่งของ</h1>
+<p style="font-size:18px">เพื่อส่งเสริมให้เด็กปฐมวัยเรียนรู้การจัดหมวดหมู่แบ่งแยกประเภทสิ่งต่าง ๆ ได้อย่างถูกต้อง</p>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn-white" id="btnSpeakObjective">🔊 ฟังวัตถุประสงค์</button>
+<button class="btn-white" id="btnResetTop">🔄 เริ่มเกมใหม่</button>
+</div>
+</div>
+</section>
+
+<section class="card" id="startScreen">
+<h2>เลือกหมวดที่อยากเล่นตามความสนใจ</h2>
+<div class="categories" id="categoryGrid" style="margin-top:16px"></div>
+<div class="center" style="margin-top:18px"><button class="btn-red big-start" id="btnQuickStart">▶ เริ่มเกม</button></div>
+</section>
+
+<section id="gameScreen" class="hidden">
+<div class="game-layout">
+<div class="card">
+<div class="row" style="align-items:center"><h2 id="gameTitle">หมวดที่กำลังเล่น</h2><div class="muted" id="remainingCount">เหลือ 10 รูป</div></div>
+<div class="item-grid" id="itemGrid" style="margin-top:14px"></div>
+</div>
+<div>
+<div class="card">
+<div class="scorebox"><div><div class="muted" style="font-weight:700">คะแนน</div><div class="score" id="scoreText">0/0</div></div><div style="text-align:right"><div class="muted" style="font-weight:700">หมวด</div><div style="font-size:22px;font-weight:800" id="categoryName">-</div></div></div>
+<div class="stars" id="stars" style="margin-top:10px"></div>
+</div>
+<div class="card">
+<h2 style="font-size:24px">คำถาม</h2>
+<div class="question" id="questionBox" style="margin-top:12px">เลือกรูป 1 รูปก่อน แล้วตอบคำถาม</div>
+<div class="answer-buttons" style="margin-top:12px">
+<button class="btn-green" id="btnYes">✅ ใช่</button>
+<button class="btn-red" id="btnNo">❌ ไม่ใช่</button>
+</div>
+<button class="btn-white" id="btnSpeakMessage" style="width:100%;margin-top:12px">🔊 ฟังคำแนะนำ / คำชม</button>
+</div>
+<div class="card">
+<h2 style="font-size:24px">สถานะการเล่น</h2>
+<div class="message" id="messageBox" style="margin-top:12px">เลือกหมวดที่อยากเล่นได้เลย</div>
+<p class="muted" style="margin-top:10px;font-size:15px">เกมนี้ออกแบบให้เด็กกดเล่นง่าย ปุ่มใหญ่ สีสดใส โหลดไว และใช้งานได้ทั้งบนมือถือและคอมพิวเตอร์ โดยไม่ต้องล็อกอิน</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="card hidden result" id="resultScreen">
+<div class="trophy">🏆</div>
+<h2 style="margin-top:6px">จบเกมแล้ว เก่งมาก 🎉</h2>
+<p style="font-size:22px" id="resultCategory"></p>
+<p style="font-size:30px;font-weight:900" id="resultScore"></p>
+<p style="font-size:18px">เด็กสามารถใช้เกมนี้ฝึกการสังเกต การเปรียบเทียบ และการจัดหมวดหมู่สิ่งต่าง ๆ ได้อย่างเหมาะสมกับระดับปฐมวัย</p>
+<div class="center" style="gap:10px;flex-wrap:wrap;margin-top:16px">
+<button class="btn-green" id="btnPlayAgain">เล่นหมวดเดิมอีกครั้ง</button>
+<button class="btn-gray" id="btnChooseNew">เลือกหมวดใหม่</button>
+<button class="btn-white" id="btnSpeakResult">🔊 ฟังสรุปผล</button>
+</div>
+</section>
+</div>
+<script>
+const GAME_CATEGORIES=[
+{key:"communication",label:"เครื่องมือสื่อสาร",icon:"📱",cls:"communication"},
+{key:"toys",label:"ของเล่น",icon:"🧸",cls:"toys"},
+{key:"household",label:"ของใช้",icon:"🏠",cls:"household"},
+{key:"fruits",label:"ผลไม้",icon:"🍎",cls:"fruits"},
+{key:"vegetables",label:"ผัก",icon:"🥕",cls:"vegetables"},
+{key:"vehicles",label:"ยานพาหนะ",icon:"🚗",cls:"vehicles"}
+];
+const ITEM_BANK={
+communication:[{id:"com-1",name:"โทรศัพท์",emoji:"☎️",category:"communication"},{id:"com-2",name:"โทรศัพท์มือถือ",emoji:"📱",category:"communication"},{id:"com-3",name:"วิทยุ",emoji:"📻",category:"communication"},{id:"com-4",name:"โทรทัศน์",emoji:"📺",category:"communication"},{id:"com-5",name:"คอมพิวเตอร์",emoji:"💻",category:"communication"}],
+toys:[{id:"toy-1",name:"ลูกบอล",emoji:"⚽",category:"toys"},{id:"toy-2",name:"ตุ๊กตา",emoji:"🧸",category:"toys"},{id:"toy-3",name:"รถของเล่น",emoji:"🚙",category:"toys"},{id:"toy-4",name:"บล็อกตัวต่อ",emoji:"🧱",category:"toys"},{id:"toy-5",name:"ว่าว",emoji:"🪁",category:"toys"}],
+household:[{id:"house-1",name:"แก้วน้ำ",emoji:"🥛",category:"household"},{id:"house-2",name:"ช้อน",emoji:"🥄",category:"household"},{id:"house-3",name:"หมอน",emoji:"🛏️",category:"household"},{id:"house-4",name:"แปรงสีฟัน",emoji:"🪥",category:"household"},{id:"house-5",name:"จาน",emoji:"🍽️",category:"household"}],
+fruits:[{id:"fruit-1",name:"แอปเปิล",emoji:"🍎",category:"fruits"},{id:"fruit-2",name:"กล้วย",emoji:"🍌",category:"fruits"},{id:"fruit-3",name:"แตงโม",emoji:"🍉",category:"fruits"},{id:"fruit-4",name:"องุ่น",emoji:"🍇",category:"fruits"},{id:"fruit-5",name:"ส้ม",emoji:"🍊",category:"fruits"}],
+vegetables:[{id:"veg-1",name:"แครอท",emoji:"🥕",category:"vegetables"},{id:"veg-2",name:"ข้าวโพด",emoji:"🌽",category:"vegetables"},{id:"veg-3",name:"มะเขือเทศ",emoji:"🍅",category:"vegetables"},{id:"veg-4",name:"แตงกวา",emoji:"🥒",category:"vegetables"},{id:"veg-5",name:"บรอกโคลี",emoji:"🥦",category:"vegetables"}],
+vehicles:[{id:"veh-1",name:"รถยนต์",emoji:"🚗",category:"vehicles"},{id:"veh-2",name:"รถเมล์",emoji:"🚌",category:"vehicles"},{id:"veh-3",name:"จักรยาน",emoji:"🚲",category:"vehicles"},{id:"veh-4",name:"เรือ",emoji:"⛵",category:"vehicles"},{id:"veh-5",name:"เครื่องบิน",emoji:"✈️",category:"vehicles"}]
+};
+const state={screen:"start",selectedCategory:null,roundItems:[],selectedItemId:null,finishedIds:[],score:0,answeredCount:0,message:"เลือกหมวดที่อยากเล่นได้เลย"};
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function getThaiVoice(synth){const voices=synth.getVoices();const th=voices.filter(v=>(v.lang||"").toLowerCase().includes("th"));const pref=th.find(v=>[/female/i,/woman/i,/siri/i,/kanya/i,/naree/i,/หญิง/i,/สาว/i].some(r=>r.test(`${v.name||""} ${v.voiceURI||""}`)));return pref||th[0]||null}
+function speakThai(text){if(!("speechSynthesis" in window))return;const synth=window.speechSynthesis;const u=new SpeechSynthesisUtterance(text);u.lang="th-TH";u.rate=.68;u.pitch=1.08;u.volume=1;const voice=getThaiVoice(synth);if(voice){u.voice=voice;u.lang=voice.lang||"th-TH"}synth.cancel();synth.speak(u)}
+if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=()=>window.speechSynthesis.getVoices()}
+function buildRoundItems(target){const correct=ITEM_BANK[target];const others=Object.keys(ITEM_BANK).filter(k=>k!==target);const distract=shuffle(others.flatMap(k=>ITEM_BANK[k])).slice(0,5);return shuffle([...correct,...distract])}
+const el={startScreen:document.getElementById("startScreen"),gameScreen:document.getElementById("gameScreen"),resultScreen:document.getElementById("resultScreen"),categoryGrid:document.getElementById("categoryGrid"),btnQuickStart:document.getElementById("btnQuickStart"),btnSpeakObjective:document.getElementById("btnSpeakObjective"),btnResetTop:document.getElementById("btnResetTop"),gameTitle:document.getElementById("gameTitle"),remainingCount:document.getElementById("remainingCount"),itemGrid:document.getElementById("itemGrid"),scoreText:document.getElementById("scoreText"),categoryName:document.getElementById("categoryName"),stars:document.getElementById("stars"),questionBox:document.getElementById("questionBox"),btnYes:document.getElementById("btnYes"),btnNo:document.getElementById("btnNo"),btnSpeakMessage:document.getElementById("btnSpeakMessage"),messageBox:document.getElementById("messageBox"),resultCategory:document.getElementById("resultCategory"),resultScore:document.getElementById("resultScore"),btnPlayAgain:document.getElementById("btnPlayAgain"),btnChooseNew:document.getElementById("btnChooseNew"),btnSpeakResult:document.getElementById("btnSpeakResult")};
+function getCategoryInfo(key){return GAME_CATEGORIES.find(c=>c.key===key)||null}
+function getRemainingItems(){return state.roundItems.filter(item=>!state.finishedIds.includes(item.id))}
+function startGame(key){const cat=getCategoryInfo(key);state.selectedCategory=key;state.roundItems=buildRoundItems(key);state.selectedItemId=null;state.finishedIds=[];state.score=0;state.answeredCount=0;state.message=`เริ่มเกมหมวด ${cat.label} ได้เลย`;state.screen="game";render();speakThai(state.message)}
+function resetToStart(){state.screen="start";state.selectedCategory=null;state.roundItems=[];state.selectedItemId=null;state.finishedIds=[];state.score=0;state.answeredCount=0;state.message="เลือกหมวดที่อยากเล่นได้เลย";render()}
+function selectItem(id){const item=getRemainingItems().find(i=>i.id===id);if(!item)return;state.selectedItemId=id;state.message=`เลือก ${item.name} แล้ว กดปุ่ม ใช่ หรือ ไม่ใช่`;render();speakThai(item.name)}
+function answerItem(isMatch){const cat=getCategoryInfo(state.selectedCategory);const item=getRemainingItems().find(i=>i.id===state.selectedItemId);if(!item){state.message="กรุณาเลือกรูปก่อนนะ";render();speakThai(state.message);return}const correct=item.category===state.selectedCategory;const userCorrect=(correct&&isMatch)||(!correct&&!isMatch);state.answeredCount+=1;state.finishedIds.push(item.id);if(userCorrect){state.score+=1;state.message=correct?`เก่งมาก ${item.name} อยู่ในหมวด ${cat.label}`:`เก่งมาก ${item.name} ไม่ใช่หมวด ${cat.label}`;speakThai(state.message)}else{state.message=correct?`ลองใหม่นะ ${item.name} อยู่ในหมวด ${cat.label}`:`ลองใหม่นะ ${item.name} ไม่ใช่หมวด ${cat.label}`;speakThai("ลองใหม่อีกครั้งนะ")}state.selectedItemId=null;if(state.answeredCount>=state.roundItems.length){state.screen="result"}render();if(state.screen==="result"){speakThai(`จบเกมแล้ว ได้ ${state.score} คะแนน จาก ${state.roundItems.length} คะแนน`)}}
+function renderCategories(){el.categoryGrid.innerHTML="";GAME_CATEGORIES.forEach(cat=>{const btn=document.createElement("button");btn.className=`cat ${cat.cls}`;btn.innerHTML=`<div class="icon">${cat.icon}</div><div class="name">${cat.label}</div><div class="desc">มีรูปให้เลือก 10 รูป โดยเป็นรูปที่ถูก 5 รูป และรูปที่ไม่ใช่ 5 รูป</div>`;btn.onclick=()=>startGame(cat.key);el.categoryGrid.appendChild(btn)})}
+function renderGame(){const cat=getCategoryInfo(state.selectedCategory);const remaining=getRemainingItems();const selected=remaining.find(i=>i.id===state.selectedItemId)||null;el.gameTitle.textContent=`หมวดที่กำลังเล่น: ${cat.icon} ${cat.label}`;el.remainingCount.textContent=`เหลือ ${remaining.length} รูป`;el.scoreText.textContent=`${state.score}/${state.answeredCount}`;el.categoryName.textContent=cat.label;el.questionBox.textContent=selected?`“${selected.name}” อยู่ในหมวด ${cat.label} หรือไม่?`:"เลือกรูป 1 รูปก่อน แล้วตอบคำถาม";el.messageBox.textContent=state.message;el.stars.innerHTML="";for(let i=0;i<Math.min(state.score,5);i++){const s=document.createElement("span");s.textContent="⭐";el.stars.appendChild(s)}el.itemGrid.innerHTML="";remaining.forEach(item=>{const b=document.createElement("button");b.className=`item ${state.selectedItemId===item.id?"selected":""}`;b.innerHTML=`<div class="emoji">${item.emoji}</div><div class="label">${item.name}</div>`;b.onclick=()=>selectItem(item.id);el.itemGrid.appendChild(b)})}
+function renderResult(){const cat=getCategoryInfo(state.selectedCategory);el.resultCategory.textContent=`หมวดที่เล่น: ${cat.label}`;el.resultScore.textContent=`คะแนนรวม ${state.score} จาก ${state.roundItems.length} คะแนน`}
+function render(){el.startScreen.classList.toggle("hidden",state.screen!=="start");el.gameScreen.classList.toggle("hidden",state.screen!=="game");el.resultScreen.classList.toggle("hidden",state.screen!=="result");if(state.screen==="game")renderGame();if(state.screen==="result")renderResult()}
+renderCategories();render();el.btnQuickStart.onclick=()=>startGame("toys");el.btnSpeakObjective.onclick=()=>speakThai("เพื่อส่งเสริมให้เด็กปฐมวัยเรียนรู้การจัดหมวดหมู่แบ่งแยกประเภทสิ่งต่าง ๆ ได้อย่างถูกต้อง");el.btnResetTop.onclick=resetToStart;el.btnYes.onclick=()=>answerItem(true);el.btnNo.onclick=()=>answerItem(false);el.btnSpeakMessage.onclick=()=>speakThai(state.message);el.btnPlayAgain.onclick=()=>startGame(state.selectedCategory);el.btnChooseNew.onclick=resetToStart;el.btnSpeakResult.onclick=()=>speakThai(`จบเกมแล้ว ได้ ${state.score} คะแนน จาก ${state.roundItems.length} คะแนน`);
+</script>
+</body>
+</html>
